@@ -2,382 +2,504 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SNAP-IV | Rastreio TDAH e TOD | Dr. Giovani Petró</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SNAP-IV | Dr. Giovani Petró</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { 
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif; 
-      background-color: #f8fafc; /* slate-50 */
+      background-color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
     }
     
-    /* Grelha flexível segura exigida nas regras */
     .options-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 8px;
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
     .option-label {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding: 14px;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
       cursor: pointer;
-      background: #ffffff;
+      background: #f8fafc;
       transition: all 0.2s ease;
-      font-size: 15px;
-      font-weight: 500;
-      color: #334155;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
     }
 
-    .option-label:hover {
-      background: #f1f5f9;
-      border-color: #94a3b8;
+    .option-label:has(input:checked) {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.1);
     }
 
-    /* Regra de UI: Inputs de radio aumentados e seguros */
     .radio-input {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       margin: 0;
       cursor: pointer;
       accent-color: #0284c7;
-      flex-shrink: 0;
     }
 
     .question-card {
       background: white;
       border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
       transition: all 0.3s;
     }
 
-    /* Regra de UI: Destaque para não respondidos */
     .question-card.error {
-      border-left: 4px solid #ef4444 !important;
+      border-left: 6px solid #ef4444 !important;
       background-color: #fef2f2 !important;
       border-color: #fca5a5;
     }
 
-    /* Regra de UI: Textarea para Prontuário */
     textarea.laudo {
-      height: 400px;
+      height: 480px;
       width: 100%;
       font-family: 'Courier New', Courier, monospace;
       resize: vertical;
       background-color: #ffffff;
       border: 2px solid #cbd5e1;
       border-radius: 12px;
-      padding: 20px;
-      font-size: 14px;
-      line-height: 1.6;
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.5;
       color: #0f172a;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
     }
-    textarea.laudo:focus {
-      outline: none;
-      border-color: #0284c7;
+    textarea.laudo:focus { outline: none; border-color: #0284c7; }
+
+    .sticky-progress {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
     }
   </style>
 </head>
 <body class="text-slate-900 pb-24">
 
-  <!-- Header -->
-  <div class="bg-sky-950 text-sky-200 text-xs py-2 px-4 text-center font-medium flex items-center justify-center gap-2">
+  <div class="bg-sky-950 text-sky-200 text-[11px] py-2 px-4 text-center font-semibold flex items-center justify-center gap-2">
     <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-    <span>Instrumento Psicométrico Validado • SNAP-IV (26 Itens) • Neurologia Pediátrica</span>
+    <span>Sistema de rastreio SNAP-IV • Neurologista pediátrico • Dr. Giovani Anton Petró</span>
   </div>
 
-  <div class="max-w-4xl mx-auto px-4 pt-8">
+  <div class="max-w-2xl mx-auto px-4 pt-6">
     
-    <div class="mb-8 border-b border-slate-200 pb-6">
-      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">SNAP-IV</h1>
-      <p class="text-slate-500 mt-2">Avaliação de Sintomas de TDAH e Transtorno Desafiador Opositor (TOD) baseada no DSM.</p>
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl font-black tracking-tight text-slate-900 leading-tight">Escala SNAP-IV</h1>
+      <p class="text-sky-700 font-bold text-sm mt-1">Protocolo clínico multimodal de rastreio</p>
+      <div class="mt-3 inline-block bg-white border border-slate-200 rounded-lg px-4 py-2 shadow-sm text-left">
+        <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider">Neurologia Pediátrica e Neurodesenvolvimento</p>
+        <p class="text-sm font-bold text-slate-800 mt-1">Dr. Giovani Anton Petró</p>
+        <p class="text-xs text-slate-500">CRM 45401-RS / RQE 47990</p>
+      </div>
     </div>
 
-    <!-- Identificação -->
-    <div class="bg-white p-6 rounded-xl border border-slate-200 mb-8 shadow-sm">
-      <h2 class="text-lg font-bold mb-4 text-slate-800">Identificação do Paciente</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="lg:col-span-2">
-          <label class="block text-sm font-semibold text-slate-600 mb-1">Nome do Paciente</label>
-          <input type="text" id="patientName" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none" placeholder="Ex: João da Silva">
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+      <h3 class="font-bold text-amber-800 text-sm mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+        Como preencher:
+      </h3>
+      <ul class="text-sm text-amber-900 space-y-1 list-disc pl-5">
+        <li>Identifique o paciente e seu vínculo.</li>
+        <li>Considere a frequência do comportamento <b>nos últimos 6 meses</b> comparado a crianças da mesma idade.</li>
+        <li>Ao final, clique para enviar o laudo para o WhatsApp.</li>
+      </ul>
+    </div>
+
+    <div class="bg-white p-5 rounded-2xl border border-slate-200 mb-6 shadow-sm">
+      <h2 class="text-base font-bold mb-4 text-slate-800 border-b pb-2">Identificação da Avaliação</h2>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide">Nome da criança / paciente</label>
+          <input type="text" id="patientName" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-sm font-medium">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide">Idade / Anos</label>
+            <input type="text" id="patientAge" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-sm font-medium">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide">Data</label>
+            <input type="text" id="evalDate" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl outline-none text-sm font-medium" readonly>
+          </div>
         </div>
         <div>
-          <label class="block text-sm font-semibold text-slate-600 mb-1">Idade/Anos</label>
-          <input type="text" id="patientAge" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none" placeholder="Ex: 8 anos">
-        </div>
-        <div>
-          <label class="block text-sm font-semibold text-slate-600 mb-1">Informante</label>
-          <select id="informant" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none">
+          <label class="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide">Quem está preenchendo?</label>
+          <select id="informantType" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-sm font-medium">
             <option value="Mãe">Mãe</option>
             <option value="Pai">Pai</option>
             <option value="Professor(a)">Professor(a)</option>
-            <option value="Cuidador(a)">Cuidador(a)</option>
-            <option value="Outro">Outro</option>
+            <option value="Terapeuta / especialista">Terapeuta / especialista</option>
+            <option value="Outro cuidador">Outro cuidador</option>
           </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide">Nome do informante</label>
+          <input type="text" id="informantName" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-sm font-medium" placeholder="Ex: Maria">
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Container do Questionário -->
-    <div id="questions-container" class="space-y-4"></div>
-
-    <!-- Ação -->
-    <div class="mt-8 bg-gradient-to-r from-sky-900 to-cyan-900 rounded-2xl p-6 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div>
-        <h3 class="text-xl font-black">Computar SNAP-IV</h3>
-        <p class="text-sky-200 text-sm mt-1">Gera o laudo analítico estruturado para prontuário.</p>
+  <div class="sticky-progress shadow-sm py-3 px-4 mb-6">
+    <div class="max-w-2xl mx-auto">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Progresso Geral</span>
+        <span id="progress-text" class="text-sm font-black text-sky-600">0 de 26 (0%)</span>
       </div>
-      <button type="button" onclick="calcularSNAP()" class="w-full sm:w-auto py-4 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg flex items-center justify-center gap-3 shadow-lg transition-transform active:scale-95 cursor-pointer">
-        📋 Gerar Laudo
+      <div class="w-full bg-slate-200 rounded-full h-2.5 mb-3">
+        <div id="progress-bar" class="bg-sky-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center divide-x divide-slate-200">
+        <div>
+          <p class="text-[10px] font-bold text-slate-500 leading-tight">1. Desatenção</p>
+          <p id="prog-d1" class="text-xs font-bold text-slate-800">0/9</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-bold text-slate-500 leading-tight">2. Hiperativ.</p>
+          <p id="prog-d2" class="text-xs font-bold text-slate-800">0/9</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-bold text-slate-500 leading-tight">3. TOD</p>
+          <p id="prog-d3" class="text-xs font-bold text-slate-800">0/8</p>
+        </div>
+      </div>
+      <button onclick="scrollToPendente()" class="mt-2 w-full text-xs text-sky-600 font-bold py-1 bg-sky-50 rounded border border-sky-100 active:bg-sky-100">
+        ↓ Ir para próxima pendente
+      </button>
+    </div>
+  </div>
+
+  <div class="max-w-2xl mx-auto px-4">
+    <div id="questions-container"></div>
+
+    <div class="mt-8 bg-sky-900 rounded-2xl p-6 text-white shadow-xl text-center">
+      <h3 class="text-xl font-black mb-2">Computar SNAP-IV</h3>
+      <p class="text-sky-200 text-xs mb-4 leading-relaxed">
+        O algoritmo computará as métricas DSM-5, a média SNAP-IV e preparará o laudo para envio direto ao WhatsApp.
+      </p>
+      <div id="status-final" class="text-sm text-emerald-300 font-bold mb-4">Status: 0 de 26 perguntas respondidas</div>
+      
+      <button type="button" onclick="calcularSNAP()" class="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 text-slate-950 font-black text-lg shadow-lg transition-transform active:scale-95 cursor-pointer flex justify-center items-center gap-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+        Gerar Laudo
       </button>
     </div>
 
-    <!-- Área do Laudo -->
     <div id="resultado-container" class="mt-8 hidden">
-      <h3 class="text-lg font-bold mb-3 text-slate-800">Resultado para Prontuário</h3>
+      <h3 class="text-lg font-bold mb-3 text-slate-800">Resultado da Avaliação</h3>
       <textarea id="laudo-texto" class="laudo" readonly></textarea>
       
-      <button type="button" onclick="copiarLaudo()" class="mt-4 w-full py-4 px-8 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-black text-lg flex items-center justify-center gap-3 shadow-lg transition-transform active:scale-95 cursor-pointer">
-        📋 Copiar Laudo para Prontuário
-      </button>
+      <div class="grid grid-cols-1 gap-3 mt-4">
+        <button type="button" onclick="enviarWhatsApp()" class="w-full py-4 rounded-xl bg-[#25D366] active:bg-[#1ebd5b] text-white font-black text-base flex items-center justify-center gap-3 shadow-lg transition-transform active:scale-95">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.115.548 4.148 1.59 5.952L.15 23.85l6.004-1.432c1.745.962 3.7 1.47 5.877 1.47 6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm0 21.905c-1.84 0-3.645-.494-5.234-1.428l-.376-.222-3.89.928 1.022-3.793-.243-.388C2.33 15.283 1.764 13.684 1.764 12.031c0-5.666 4.601-10.267 10.267-10.267 5.666 0 10.267 4.601 10.267 10.267s-4.601 10.267-10.267 10.267zm5.626-7.712c-.308-.154-1.823-.902-2.106-1.004-.282-.103-.488-.154-.693.154-.205.308-.796 1.004-.976 1.209-.18.205-.36.23-.668.077-1.432-.71-2.484-1.488-3.447-2.924-.18-.266-.02-.41.134-.564.14-.14.308-.36.462-.54.154-.18.205-.308.308-.514.103-.205.051-.385-.026-.54-.077-.154-.693-1.67-.95-2.286-.252-.602-.507-.52-.693-.53-.18-.01-.386-.01-.591-.01-.205 0-.54.077-.822.385-.282.308-1.078 1.053-1.078 2.568s1.104 2.978 1.258 3.183c.154.205 2.17 3.312 5.258 4.646 2.052.885 2.87.795 3.947.668 1.078-.127 2.44-.95 2.748-1.874.308-.924.308-1.718.216-1.874-.092-.154-.347-.23-.655-.385z"/></svg>
+          Mandar para o WhatsApp do Dr. Giovani Petró
+        </button>
+        
+        <button type="button" onclick="copiarLaudo()" class="w-full py-4 rounded-xl bg-slate-800 active:bg-slate-900 text-white font-black text-base flex items-center justify-center gap-3 shadow-lg transition-transform active:scale-95">
+          📋 Copiar para Prontuário
+        </button>
+      </div>
+
+      <div class="mt-4 bg-sky-50 border border-sky-100 rounded-lg p-4 text-center">
+        <p class="text-xs text-sky-800 font-bold mb-1">Canal de envio e atendimento clínico</p>
+        <p class="text-xs text-sky-700">WhatsApp: +55 (55) 9233-0728 • Dr. Giovani Anton Petró</p>
+      </div>
     </div>
 
-    <!-- Referências -->
-    <div class="mt-12 text-xs text-slate-400 border-t border-slate-200 pt-6">
-      <p class="font-bold text-slate-500 mb-2">Referências Bibliográficas:</p>
-      <ul class="list-disc pl-5 space-y-1">
-        <li>Swanson, J. M., et al. (2001). Clinical relevance of the primary findings of the MTA: success rates based on severity of ADHD and ODD symptoms at the end of treatment. Journal of the American Academy of Child & Adolescent Psychiatry, 40(2), 168-179.</li>
-        <li>Mattos, P., et al. (2006). Apresentação de uma versão em português para uso no Brasil do instrumento MTA-SNAP-IV de avaliação de sintomas de transtorno do déficit de atenção/hiperatividade e sintomas de transtorno desafiador e de oposição. Revista de Psiquiatria do Rio Grande do Sul, 28, 290-297.</li>
-      </ul>
-      <p class="mt-4 text-center">Desenvolvido sob diretrizes clínicas para <b>Dr. Giovani Anton Petró</b>.</p>
+    <div class="mt-12 text-[11px] text-slate-500 border-t border-slate-200 pt-6 space-y-4">
+      <div>
+        <p class="font-bold text-slate-600 mb-1">Referências científicas e validação:</p>
+        <p>Critérios diagnósticos DSM-5: American Psychiatric Association (APA). Critérios de contagem categórica sintomatológica para TDAH, TOD e transtorno de conduta.</p>
+        <p>Métricas SNAP-IV: Swanson, Nolan, and Pelham (SNAP) Questionnaire. Adaptação e validação transcultural brasileira (UFRGS / Mattos et al.).</p>
+      </div>
+      <div>
+        <p class="font-bold text-slate-600 mb-1">Autoria digital e nota ética:</p>
+        <p>Arquitetura e algoritmo digital: desenvolvido e adaptado pelo Dr. Giovani Anton Petró (CRM 45401-RS / RQE 47990) para facilitar o preenchimento por pais, professores e terapeutas em dispositivos móveis e otimizar a triagem médica neurológica.</p>
+        <p class="text-amber-700 font-semibold mt-1">* Este formulário é um instrumento auxiliar de triagem clínica. O diagnóstico final de qualquer condição do neurodesenvolvimento é ato médico privativo, baseado na anamnese, exame clínico-neurológico e avaliação multidimensional.</p>
+      </div>
+      <p class="text-center font-semibold pt-4">© 2026 Dr. Giovani Anton Petró • Neurologia pediátrica. Todos os direitos reservados.</p>
     </div>
 
   </div>
 
   <script>
+    document.getElementById('evalDate').value = new Date().toLocaleDateString('pt-BR');
+
+    const sections = [
+      {
+        title: "Parte 1",
+        subtitle: "Sintomas de desatenção",
+        desc: "Avalie a capacidade de manter o foco, organização e atenção no dia a dia. (9 perguntas)",
+        color: "sky",
+        start: 1, end: 9
+      },
+      {
+        title: "Parte 2",
+        subtitle: "Sintomas de hiperatividade e impulsividade",
+        desc: "Avalie inquietação motora, dificuldade em esperar e impulsividade verbal/física. (9 perguntas)",
+        color: "emerald",
+        start: 10, end: 18
+      },
+      {
+        title: "Parte 3",
+        subtitle: "Sintomas opositores e desafiadores (TOD)",
+        desc: "Avalie postura de oposição a regras, explosões de raiva e discussões. (8 perguntas)",
+        color: "amber",
+        start: 19, end: 26
+      }
+    ];
+
     const questions = [
-      // DESATENÇÃO (1 ao 9)
-      "Não consegue prestar muita atenção a detalhes ou comete erros por descuido nos trabalhos da escola ou tarefas.",
-      "Tem dificuldade de manter a atenção em tarefas ou atividades de lazer.",
-      "Parece não estar ouvindo quando se fala diretamente com ele(a).",
-      "Não segue instruções até o fim e não termina deveres da escola, tarefas ou obrigações.",
-      "Tem dificuldade para organizar tarefas e atividades.",
-      "Evita, não gosta ou se envolve contra a vontade em tarefas que exigem esforço mental prolongado.",
-      "Perde coisas necessárias para tarefas ou atividades (ex: brinquedos, tarefas escolares, lápis ou livros).",
-      "Distrai-se facilmente com estímulos externos.",
-      "É esquecido(a) nas atividades do dia a dia.",
-      
-      // HIPERATIVIDADE/IMPULSIVIDADE (10 ao 18)
-      "Mexe com as mãos ou os pés ou se contorce na cadeira.",
-      "Sai do lugar na sala de aula ou em outras situações em que se espera que fique sentado(a).",
-      "Corre de um lado para outro ou sobe demais nas coisas em situações em que isto é inapropriado.",
-      "Tem dificuldade em brincar ou envolver-se em atividades de lazer de forma calma.",
-      "Não para ou frequentemente está a 'mil por hora'.",
-      "Fala em excesso.",
-      "Responde as perguntas de forma precipitada antes de terem sido terminadas.",
-      "Tem dificuldade de esperar sua vez.",
-      "Interrompe os outros ou se intromete (ex: mete-se nas conversas ou brincadeiras).",
-      
-      // TOD - TRANSTORNO OPOSITOR DESAFIADOR (19 ao 26)
-      "Descontrola-se (perde a calma).",
-      "Discute com adultos.",
-      "Desafia ativamente ou se recusa a atender a pedidos ou regras de adultos.",
-      "Faz coisas de propósito para aborrecer os outros.",
+      "Não presta atenção a detalhes ou comete erros por descuido.",
+      "Tem dificuldade em manter a atenção no que precisa fazer (foca pouco tempo).",
+      "Parece não escutar quando se fala diretamente com ele(a).",
+      "Não segue as instruções até o fim e falha em terminar tarefas escolares ou deveres.",
+      "Tem dificuldade para organizar tarefas, atividades e seus pertences.",
+      "Evita, não gosta ou reluta em iniciar tarefas que exigem esforço mental contínuo.",
+      "Perde coisas necessárias para as tarefas cotidianas (lápis, livros, blusas).",
+      "Distrai-se facilmente por estímulos alheios ou barulhos no ambiente.",
+      "É frequentemente esquecido(a) nas atividades do dia a dia.",
+      "Mexe excessivamente as mãos ou os pés, ou se contorce na cadeira.",
+      "Levanta-se da cadeira quando se espera que fique sentado(a).",
+      "Corre ou sobe em móveis em situações inadequadas.",
+      "Tem dificuldade para brincar ou jogar de forma silenciosa/tranquila.",
+      "Está constantemente 'a mil por hora' ou age como se fosse ligado a um motor.",
+      "Fala excessivamente.",
+      "Responde precipitadamente antes da pergunta ser concluída.",
+      "Tem dificuldade de esperar a sua vez em filas ou jogos.",
+      "Interrompe ou se intromete em conversas e atividades dos outros.",
+      "Discute ativamente com adultos ou figuras de autoridade.",
+      "Perde a paciência e o controle emocional com facilidade (explosões).",
+      "Desafia ou recusa seguir regras e pedidos de adultos de propósito.",
+      "Incomoda as pessoas deliberadamente (gosta de provocar).",
       "Culpa os outros por seus próprios erros ou mau comportamento.",
-      "É suscetível ou facilmente aborrecido(a) pelos outros.",
-      "É raivoso(a) e ressentido(a).",
-      "É rancoroso(a) ou vingativo(a)."
+      "É sensível, melindroso(a) ou se aborrece com facilidade.",
+      "Mostra-se frequentemente com raiva ou ressentido(a).",
+      "Mostra-se rancoroso(a) ou com desejo de vingança."
     ];
 
     const options = [
-      { text: "Nem um pouco", value: 0 },
-      { text: "Só um pouco", value: 1 },
-      { text: "Bastante", value: 2 },
-      { text: "Demais", value: 3 }
+      { text: "Nunca", value: 0 },
+      { text: "Ocasional", value: 1 },
+      { text: "Frequente", value: 2 },
+      { text: "Muito freq.", value: 3 }
     ];
 
     function renderQuestions() {
       const container = document.getElementById('questions-container');
       
-      questions.forEach((qText, index) => {
-        const id = index + 1;
-        
-        let headerTag = "";
-        if(id === 1) headerTag = "<div class='text-sky-700 font-bold text-sm tracking-widest uppercase mb-4 mt-6'>Domínio 1: Desatenção</div>";
-        if(id === 10) headerTag = "<div class='text-emerald-700 font-bold text-sm tracking-widest uppercase mb-4 mt-8'>Domínio 2: Hiperatividade e Impulsividade</div>";
-        if(id === 19) headerTag = "<div class='text-amber-700 font-bold text-sm tracking-widest uppercase mb-4 mt-8'>Domínio 3: Oposição e Desafio (TOD)</div>";
+      sections.forEach(sec => {
+        const header = document.createElement('div');
+        header.className = `mt-10 mb-4 bg-${sec.color}-50 border-l-4 border-${sec.color}-500 p-4 rounded-r-xl`;
+        header.innerHTML = `
+          <span class="text-${sec.color}-700 font-bold text-xs uppercase tracking-wider">${sec.title}</span>
+          <h2 class="text-lg font-black text-slate-800">${sec.subtitle}</h2>
+          <p class="text-sm text-slate-600 mt-1">${sec.desc}</p>
+        `;
+        container.appendChild(header);
 
-        const card = document.createElement('div');
-        card.innerHTML = `
-          ${headerTag}
-          <div class="question-card" id="qcard-${id}">
-            <p class="font-bold text-slate-800 text-lg">
-              <span class="text-sky-500 mr-2">${id}.</span> ${qText}
+        for(let i = sec.start; i <= sec.end; i++) {
+          const qText = questions[i-1];
+          const card = document.createElement('div');
+          card.className = "question-card";
+          card.id = `qcard-${i}`;
+          card.innerHTML = `
+            <p class="font-bold text-slate-800 text-base leading-snug">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-500 text-xs mr-2 border border-slate-200">${i}</span>
+              ${qText}
             </p>
             <div class="options-grid">
               ${options.map(opt => `
-                <label class="option-label" onclick="clearError(${id})">
-                  <input type="radio" name="q${id}" value="${opt.value}" class="radio-input">
-                  <span>${opt.text} <span class="text-slate-400 text-sm">(Escore ${opt.value})</span></span>
+                <label class="option-label">
+                  <input type="radio" name="q${i}" value="${opt.value}" class="radio-input" onchange="atualizarProgresso(${i})">
+                  <span>${opt.text} <span class="block text-slate-400 text-[10px] font-normal">(Escore ${opt.value})</span></span>
                 </label>
               `).join('')}
             </div>
-          </div>
-        `;
-        container.appendChild(card);
+          `;
+          container.appendChild(card);
+        }
       });
     }
 
-    function clearError(id) {
+    let respondidas = new Set();
+
+    function atualizarProgresso(id) {
       document.getElementById(`qcard-${id}`).classList.remove('error');
+      respondidas.add(id);
+      
+      const total = respondidas.size;
+      const pct = Math.round((total / 26) * 100);
+      
+      let d1=0, d2=0, d3=0;
+      respondidas.forEach(n => {
+        if(n >= 1 && n <= 9) d1++;
+        if(n >= 10 && n <= 18) d2++;
+        if(n >= 19 && n <= 26) d3++;
+      });
+
+      document.getElementById('progress-text').innerText = `${total} de 26 (${pct}%)`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('prog-d1').innerText = `${d1}/9`;
+      document.getElementById('prog-d2').innerText = `${d2}/9`;
+      document.getElementById('prog-d3').innerText = `${d3}/8`;
+      
+      document.getElementById('status-final').innerText = `Status: ${total} de 26 perguntas respondidas`;
+    }
+
+    function scrollToPendente() {
+      for(let i=1; i<=26; i++) {
+        if(!respondidas.has(i)) {
+          const el = document.getElementById(`qcard-${i}`);
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('error');
+          setTimeout(() => el.classList.remove('error'), 1500);
+          break;
+        }
+      }
     }
 
     function calcularSNAP() {
       let unanswered = [];
       let answers = {};
-
-      questions.forEach((_, index) => {
-        const id = index + 1;
-        const selected = document.querySelector(`input[name="q${id}"]:checked`);
+      
+      for(let i=1; i<=26; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
         if (!selected) {
-          unanswered.push(id);
-          document.getElementById(`qcard-${id}`).classList.add('error');
+          unanswered.push(i);
+          document.getElementById(`qcard-${i}`).classList.add('error');
         } else {
-          answers[id] = parseInt(selected.value);
+          answers[i] = parseInt(selected.value);
         }
-      });
+      }
 
-      // Sistema de Prevenção de Erros
       if (unanswered.length > 0) {
         alert(`Atenção: Faltam responder ${unanswered.length} perguntas.`);
-        const proceed = confirm("Existem perguntas em branco.\n\nDeseja assumir as respostas vazias como 'Nem um pouco (0)' e gerar o laudo agora?");
+        const proceed = confirm("Existem perguntas em branco.\n\nDeseja assumir as respostas não preenchidas como 'Nunca (0)' e gerar o laudo agora?");
         if (!proceed) {
           document.getElementById(`qcard-${unanswered[0]}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         } else {
-          // Preenche vazios com 0 e limpa o vermelho
-          unanswered.forEach(id => {
-            answers[id] = 0;
-            clearError(id);
-          });
+          unanswered.forEach(id => { answers[id] = 0; document.getElementById(`qcard-${id}`).classList.remove('error'); });
         }
       }
-
       gerarLaudoTextual(answers);
     }
 
     function analisarDominio(answers, start, end, threshold) {
-      let sum = 0;
-      let countSymptomatic = 0; // >= 2 é considerado sintoma clínico presente
-      let totalItems = end - start + 1;
-
+      let sum = 0, countSymptomatic = 0, totalItems = end - start + 1;
       for (let i = start; i <= end; i++) {
         sum += answers[i];
-        if (answers[i] >= 2) countSymptomatic++;
+        if (answers[i] >= 2) countSymptomatic++; 
       }
-
-      let average = (sum / totalItems).toFixed(2);
-      let isPositive = countSymptomatic >= threshold;
-
-      return { sum, average, countSymptomatic, totalItems, isPositive };
+      return { sum, average: (sum / totalItems).toFixed(2), countSymptomatic, totalItems, isPositive: countSymptomatic >= threshold };
     }
 
     function gerarLaudoTextual(answers) {
       const patient = document.getElementById('patientName').value || 'Não informado';
       const age = document.getElementById('patientAge').value || 'Não informada';
-      const informant = document.getElementById('informant').value;
-      const dataHoje = new Date().toLocaleDateString('pt-BR');
-
-      // Análises (Limiares DSM-5: >= 6 para Desatenção/Hiperatividade; >= 4 para TOD)
+      const infType = document.getElementById('informantType').value;
+      const infName = document.getElementById('informantName').value || 'Não informado';
+      const date = document.getElementById('evalDate').value;
+      
       const desatencao = analisarDominio(answers, 1, 9, 6);
       const hiperatividade = analisarDominio(answers, 10, 18, 6);
       const tod = analisarDominio(answers, 19, 26, 4);
 
-      // Interpretação clínica macro
+      let resumoRespostasArray = [];
+      for(let i=1; i<=26; i++){
+        resumoRespostasArray.push(`${i}.${answers[i]}`);
+      }
+      const stringRespostas = resumoRespostasArray.join(', ');
+
       let impressaoTDAH = "Sintomas ABAIXO do limiar clínico para TDAH.";
-      if (desatencao.isPositive && hiperatividade.isPositive) impressaoTDAH = "Apresentação COMBINADA de sintomas de TDAH (Desatento + Hiperativo/Impulsivo).";
+      if (desatencao.isPositive && hiperatividade.isPositive) impressaoTDAH = "Apresentação COMBINADA de sintomas de TDAH.";
       else if (desatencao.isPositive) impressaoTDAH = "Apresentação PREDOMINANTEMENTE DESATENTA de sintomas de TDAH.";
       else if (hiperatividade.isPositive) impressaoTDAH = "Apresentação PREDOMINANTEMENTE HIPERATIVA/IMPULSIVA de sintomas de TDAH.";
 
-      let impressaoTOD = tod.isPositive 
-        ? "Sintomas sugestivos de Transtorno Opositor Desafiador (TOD) ATIVOS." 
-        : "Sintomas de oposição e desafio ABAIXO do limiar clínico.";
+      let laudo = `*AVALIAÇÃO COMPORTAMENTAL - SNAP-IV*
+====================================
+*Paciente:* ${patient}
+*Idade:* ${age}
+*Informante:* ${infType} (${infName})
+*Data:* ${date}
+====================================
 
-      let laudo = `AVALIAÇÃO COMPORTAMENTAL - SNAP-IV (26 ITENS)
-============================================================
-Paciente: ${patient}
-Idade: ${age}
-Data da Avaliação: ${dataHoje}
-Informante: ${informant}
-============================================================
+*1. TDAH - DESATENÇÃO (Itens 1-9)*
+- Sintomas Presentes: ${desatencao.countSymptomatic} / 9 (Corte: >= 6)
+- Escore Bruto: ${desatencao.sum} / 27
+- Escore Médio: ${desatencao.average}
+> Critério: ${desatencao.isPositive ? 'POSITIVO' : 'NEGATIVO'}
 
-RESUMO QUANTITATIVO E ANÁLISE DE DOMÍNIOS
-(Consideram-se itens pontuados como "Bastante" ou "Demais" como presença clínica do sintoma).
+*2. TDAH - HIPERATIVIDADE (Itens 10-18)*
+- Sintomas Presentes: ${hiperatividade.countSymptomatic} / 9 (Corte: >= 6)
+- Escore Bruto: ${hiperatividade.sum} / 27
+- Escore Médio: ${hiperatividade.average}
+> Critério: ${hiperatividade.isPositive ? 'POSITIVO' : 'NEGATIVO'}
 
-1. TDAH - DESATENÇÃO (Itens 1-9)
-   - Sintomas Presentes: ${desatencao.countSymptomatic} / 9 (Ponto de corte: >= 6)
-   - Escore Bruto: ${desatencao.sum} / 27
-   - Escore Médio: ${desatencao.average}
-   > Critério: ${desatencao.isPositive ? 'Positivo' : 'Negativo'} para rastreio de desatenção.
+*3. Oposição e Desafio - TOD (Itens 19-26)*
+- Sintomas Presentes: ${tod.countSymptomatic} / 8 (Corte: >= 4)
+- Escore Bruto: ${tod.sum} / 24
+- Escore Médio: ${tod.average}
+> Critério: ${tod.isPositive ? 'POSITIVO' : 'NEGATIVO'}
 
-2. TDAH - HIPERATIVIDADE/IMPULSIVIDADE (Itens 10-18)
-   - Sintomas Presentes: ${hiperatividade.countSymptomatic} / 9 (Ponto de corte: >= 6)
-   - Escore Bruto: ${hiperatividade.sum} / 27
-   - Escore Médio: ${hiperatividade.average}
-   > Critério: ${hiperatividade.isPositive ? 'Positivo' : 'Negativo'} para rastreio de hiperatividade/impulsividade.
+------------------------------------
+*MAPEAMENTO BRUTO DE RESPOSTAS (Q.V)*
+[ ${stringRespostas} ]
 
-3. TRANSTORNO OPOSITOR DESAFIADOR - TOD (Itens 19-26)
-   - Sintomas Presentes: ${tod.countSymptomatic} / 8 (Ponto de corte: >= 4)
-   - Escore Bruto: ${tod.sum} / 24
-   - Escore Médio: ${tod.average}
-   > Critério: ${tod.isPositive ? 'Positivo' : 'Negativo'} para rastreio de TOD.
-
-------------------------------------------------------------
-IMPRESSÃO DIAGNÓSTICA (Rastreio)
+------------------------------------
+*IMPRESSÃO DIAGNÓSTICA (Rastreio)*
 * TDAH: ${impressaoTDAH}
-* TOD:  ${impressaoTOD}
+* TOD:  ${tod.isPositive ? "Sintomas sugestivos de TOD ativos." : "Abaixo do limiar clínico para TOD."}
 
 Nota: O SNAP-IV é um instrumento de rastreio e suporte diagnóstico. Os resultados devem ser contextualizados com a história clínica, prejuízo funcional em mais de um ambiente e avaliação neuropediátrica global.
-------------------------------------------------------------
-Assinatura:
-
-________________________________________
-Dr. Giovani Anton Petró
-Neurologia Pediátrica
-`;
+------------------------------------
+*Dr. Giovani Anton Petró*
+Neurologia Pediátrica | CRM 45401-RS / RQE 47990`;
 
       const textarea = document.getElementById('laudo-texto');
       textarea.value = laudo;
-      
       const containerResult = document.getElementById('resultado-container');
       containerResult.classList.remove('hidden');
-      
-      // Regra de UX: Scroll suave para o laudo
       containerResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function copiarLaudo() {
       const textarea = document.getElementById('laudo-texto');
       textarea.select();
-      textarea.setSelectionRange(0, 99999); // Para mobile
       navigator.clipboard.writeText(textarea.value).then(() => {
-        alert("📋 Laudo copiado com sucesso! Pronto para colar no prontuário eletrônico.");
-      }).catch(err => {
-        alert("Erro ao copiar: " + err);
+        alert("📋 Laudo copiado com sucesso! Pronto para colar no prontuário.");
       });
     }
 
-    // Inicializa as perguntas ao carregar a página
+    function enviarWhatsApp() {
+      const texto = document.getElementById('laudo-texto').value;
+      if (!texto) return alert('Por favor, gere o laudo primeiro.');
+      const textEncoded = encodeURIComponent(texto);
+      const url = `https://wa.me/555592330728?text=${textEncoded}`;
+      window.open(url, '_blank');
+    }
+
     window.onload = renderQuestions;
   </script>
 </body>
